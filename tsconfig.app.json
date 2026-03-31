@@ -8,7 +8,7 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "app-routing.module.ts", "src/app/pages/layout/.spec.ts"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]

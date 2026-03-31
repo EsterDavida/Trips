@@ -1,59 +1,111 @@
-# ProjectTrips
+# Trip Planner System - מערכת תכנון טיולים
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+## תיאור הפרויקט
+אפליקציית Angular מתקדמת לניהול וארגון טיולים. המערכת מאפשרת למשתמשים לצפות בטיולים, להירשם אליהם ולנהל את ההזמנות שלהם.
 
-## Development server
+## תכונות עיקריות
+- ✅ מערכת התחברות והרשמה
+- ✅ צפייה בכל הטיולים הזמינים
+- ✅ הרשמה לטיולים
+- ✅ ניהול הטיולים האישיים
+- ✅ ממשק אדמין להוספה, עריכה ומחיקה של טיולים
+- ✅ עיצוב מודרני ויוקרתי
+- ✅ תמונות עוצרות נשימה
 
-To start a local development server, run:
+## התקנה והרצה
 
+### דרישות מקדימות
+- Node.js (גרסה 18 ומעלה)
+- npm או yarn
+
+### שלב 1: התקנת תלויות
+```bash
+npm install
+```
+
+### שלב 2: התקנת JSON Server
+```bash
+npm install -g json-server
+```
+
+### שלב 3: הרצת השרת (בטרמינל נפרד)
+```bash
+json-server --watch db.json --port 3000
+```
+
+### שלב 4: הרצת האפליקציה
+```bash
+npm start
+```
+
+או:
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+האפליקציה תרוץ על: `http://localhost:4200`
 
-## Code scaffolding
+## משתמשים לדוגמה
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### אדמין
+- שם משתמש: `admin`
+- סיסמה: `admin123`
 
-```bash
-ng generate component component-name
+### משתמש רגיל
+- שם משתמש: `user1`
+- סיסמה: `user123`
+
+## מבנה הפרויקט
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   └── navbar/          # תפריט ניווט
+│   ├── pages/
+│   │   ├── login/           # עמוד כניסה
+│   │   ├── register/        # עמוד הרשמה
+│   │   ├── home/            # עמוד בית (Layout)
+│   │   ├── all-trips/       # כל הטיולים
+│   │   ├── my-trips/        # הטיולים שלי
+│   │   └── trip-details/    # פרטי טיול
+│   ├── services/
+│   │   ├── auth.ts          # שירות אימות
+│   │   └── trip.ts          # שירות טיולים
+│   └── models.ts            # מודלים
+└── styles.css               # עיצוב גלובלי
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## API Endpoints
 
-```bash
-ng generate --help
-```
+### Users
+- `GET /users` - רשימת משתמשים
+- `GET /users/:id` - פרטי משתמש
+- `POST /users` - הוספת משתמש
 
-## Building
+### Trips
+- `GET /trips` - רשימת טיולים
+- `GET /trips/:id` - פרטי טיול
+- `POST /trips` - הוספת טיול (אדמין)
+- `PUT /trips/:id` - עדכון טיול (אדמין)
+- `DELETE /trips/:id` - מחיקת טיול (אדמין)
 
-To build the project run:
+### Bookings
+- `GET /bookings` - רשימת הזמנות
+- `GET /bookings?userId=:id` - הזמנות של משתמש
+- `GET /bookings?tripId=:id` - הזמנות לטיול
+- `POST /bookings` - יצירת הזמנה
+- `DELETE /bookings/:id` - ביטול הזמנה
 
-```bash
-ng build
-```
+## טכנולוגיות
+- Angular 21
+- TypeScript
+- RxJS
+- JSON Server
+- CSS3 (Gradients, Animations)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## מפתחים
+Ester & Davida
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## רישיון
+כל הזכויות שמורות © 2024

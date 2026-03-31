@@ -1,0 +1,32 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>יצירת חשבון חדש 🌍</h2>
+    
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <div class="form-group">
+        <label>שם משתמש:</label>
+        <input type="text" formControlName="username" placeholder="בחר שם משתמש">
+      </div>
+
+      <div class="form-group">
+        <label>סיסמה:</label>
+        <input type="password" formControlName="password" placeholder="הכנס סיסמה">
+      </div>
+
+      <div class="form-group">
+        <label>אימות סיסמה:</label>
+        <input type="password" formControlName="verifyPassword" placeholder="הקלד שוב את הסיסמה">
+      </div>
+
+      <p *ngIf="registerForm.errors?.['mismatch'] && registerForm.get('verifyPassword')?.touched" class="error">
+        הסיסמאות אינן תואמות
+      </p>
+
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="registerForm.invalid">הירשם עכשיו</button>
+    </form>
+
+    <p class="login-link">כבר יש לך חשבון? <a routerLink="/login">חזרה להתחברות</a></p>
+  </div>
+</div>

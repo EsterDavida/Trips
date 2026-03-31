@@ -1,0 +1,39 @@
+<div class="trip-details-container">
+  @if (trip(); as t) {
+    <div class="trip-header">
+      <button class="btn-back" (click)="goBack()">⬅️ חזרה</button>
+      <h1>{{ t.name }}</h1>
+    </div>
+
+    <div class="main-content">
+      <div class="image-section">
+        <img [src]="t.image" [alt]="t.name">
+      </div>
+
+      <div class="info-section">
+        <div class="trip-info-card">
+          <p>📍 <strong>יעד:</strong> {{ t.destination }}</p>
+          <p>📅 <strong>תאריכים:</strong> {{ t.startDate }} - {{ t.endDate }}</p>
+          <p class="price">💰 <strong>מחיר:</strong> {{ t.price }} ₪</p>
+          <p>📝 {{ t.description }}</p>
+          <p class="count">👥 נרשמו: {{ bookingsCount() }}</p>
+        </div>
+
+        @if (!isUserRegistered() && !isAdmin()) {
+          <div class="booking-area">
+            <h3>להרשמה לטיול:</h3>
+            <input type="number" [ngModel]="numPeople()" (ngModelChange)="numPeople.set($event)" min="1">
+            <button class="btn-book" (click)="bookTrip()">אשר הרשמה</button>
+          </div>
+        } @else if (isUserRegistered()) {
+          <div class="already-registered">
+            <p>✅ אתה כבר רשום לטיול זה</p>
+            <button class="btn-cancel" (click)="cancelBooking()">בטל הרשמה</button>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <p>טוען פרטי טיול...</p>
+  }
+</div>

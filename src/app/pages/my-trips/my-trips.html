@@ -1,0 +1,69 @@
+<div class="my-trips-page">
+  <div class="header-section">
+    <h2>הטיולים שלי 🎉</h2>
+    <p class="subtitle">כל ההרפתקאות שהזמנתי</p>
+  </div>
+
+  <div class="trips-container">
+    @for (trip of myTrips(); track trip.id) {
+      <div class="trip-card">
+        <div class="card-image">
+          <img [src]="trip.image" [alt]="trip.name">
+          <div class="overlay">
+            <span class="trip-name">{{ trip.name }}</span>
+          </div>
+          <div class="registered-badge">✔️ רשום</div>
+        </div>
+        
+        <div class="card-body">
+          <div class="trip-header">
+            <h3>{{ trip.name }}</h3>
+            <div class="price-tag">{{ trip.price | number }} ₪</div>
+          </div>
+
+          <div class="trip-info">
+            <div class="info-item">
+              <span class="icon">📍</span>
+              <div class="info-content">
+                <span class="label">יעד:</span>
+                <span class="value">{{ trip.destination }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="icon">📅</span>
+              <div class="info-content">
+                <span class="label">תאריכים:</span>
+                <span class="value">{{ trip.startDate }} - {{ trip.endDate }}</span>
+              </div>
+            </div>
+
+            <div class="info-item description">
+              <span class="icon">📝</span>
+              <div class="info-content">
+                <span class="label">תיאור:</span>
+                <p class="value">{{ trip.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a [routerLink]="['/home/trip-details', trip.id]" class="btn-view">
+              <span>צפה בפרטים ונהל</span>
+              <span class="arrow">←</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-trips">
+        <div class="empty-state">
+          <span class="empty-icon">🌴</span>
+          <h3>עדיין לא נרשמת לאף טיול</h3>
+          <p>הגיע הזמן להתחיל לתכנן את ההרפתקה הבאה שלך!</p>
+          <a routerLink="/home/all-trips" class="btn-browse">עבור לכל הטיולים</a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,192 @@
+<div class="all-trips-page">
+  <div class="header-section">
+    <h2>גלו את היעדים המדהימים שלנו 🌍</h2>
+    <p class="subtitle">חוויות בלתי נשכחות מחכות לכם</p>
+    @if (isAdmin()) {
+      <button class="btn-add-trip" (click)="openAddDialog()">➕ הוסף טיול חדש</button>
+    }
+  </div>
+
+  <div class="trips-container">
+    @for (trip of trips(); track trip.id) {
+      <div class="trip-card">
+        <div class="card-image">
+          <img [src]="trip.image" [alt]="trip.name">
+          <div class="overlay">
+            <span class="trip-name">{{ trip.name }}</span>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div class="trip-header">
+            <h3>{{ trip.name }}</h3>
+            <div class="price-tag">{{ trip.price | number }} ₪</div>
+          </div>
+
+          <div class="trip-info">
+            <div class="info-item">
+              <span class="icon">📍</span>
+              <div class="info-content">
+                <span class="label">יעד:</span>
+                <span class="value">{{ trip.destination }}</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="icon">📅</span>
+              <div class="info-content">
+                <span class="label">תאריכים:</span>
+                <span class="value">{{ trip.startDate }} - {{ trip.endDate }}</span>
+              </div>
+            </div>
+
+            <div class="info-item description">
+              <span class="icon">📝</span>
+              <div class="info-content">
+                <span class="label">תיאור:</span>
+                <p class="value">{{ trip.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a [routerLink]="['/home/trip-details', trip.id]" class="btn-view">
+              <span>צפה בפרטים והירשם</span>
+              <span class="arrow">←</span>
+            </a>
+            
+            @if (isAdmin()) {
+              <div class="admin-actions">
+                <button class="btn-edit" (click)="openEditDialog(trip)" title="ערוך טיול">
+                  <span>✏️</span>
+                </button>
+                <button class="btn-delete" (click)="deleteTrip(trip.id)" title="מחק טיול">
+                  <span>🗑️</span>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-trips">
+        <div class="empty-state">
+          <span class="empty-icon">✈️</span>
+          <h3>אין טיולים זמינים כרגע</h3>
+          <p>חזרו בקרוב לגלות יעדים חדשים ומרגשים!</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (showAddDialog()) {
+    <div class="dialog-overlay" (click)="closeAddDialog()">
+      <div class="dialog-content" (click)="$event.stopPropagation()">
+        <div class="dialog-header">
+          <h2>הוספת טיול חדש ✨</h2>
+          <button class="btn-close" (click)="closeAddDialog()">×</button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="form-group">
+            <label>שם הטיול *</label>
+            <input type="text" [(ngModel)]="newTrip().name" placeholder="לדוגמה: טיול לפריז הקסומה">
+          </div>
+
+          <div class="form-group">
+            <label>יעד *</label>
+            <input type="text" [(ngModel)]="newTrip().destination" placeholder="לדוגמה: פריז, צרפת">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>תאריך התחלה *</label>
+              <input type="date" [(ngModel)]="newTrip().startDate">
+            </div>
+
+            <div class="form-group">
+              <label>תאריך סיום *</label>
+              <input type="date" [(ngModel)]="newTrip().endDate">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>מחיר ($) *</label>
+            <input type="number" [(ngModel)]="newTrip().price" placeholder="0">
+          </div>
+
+          <div class="form-group">
+            <label>תיאור</label>
+            <textarea [(ngModel)]="newTrip().description" rows="4" placeholder="תיאור מפורט של הטיול..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>קישור לתמונה</label>
+            <input type="text" [(ngModel)]="newTrip().image" placeholder="https://example.com/image.jpg">
+            <small>המלצה: השתמש בתמונות מ-Unsplash</small>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button class="btn-cancel" (click)="closeAddDialog()">ביטול</button>
+          <button class="btn-save" (click)="addTrip()">שמור טיול</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showEditDialog()) {
+    <div class="dialog-overlay" (click)="closeEditDialog()">
+      <div class="dialog-content" (click)="$event.stopPropagation()">
+        <div class="dialog-header">
+          <h2>עריכת טיול ✏️</h2>
+          <button class="btn-close" (click)="closeEditDialog()">×</button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="form-group">
+            <label>שם הטיול *</label>
+            <input type="text" [(ngModel)]="newTrip().name">
+          </div>
+
+          <div class="form-group">
+            <label>יעד *</label>
+            <input type="text" [(ngModel)]="newTrip().destination">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>תאריך התחלה *</label>
+              <input type="date" [(ngModel)]="newTrip().startDate">
+            </div>
+
+            <div class="form-group">
+              <label>תאריך סיום *</label>
+              <input type="date" [(ngModel)]="newTrip().endDate">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>מחיר ($) *</label>
+            <input type="number" [(ngModel)]="newTrip().price">
+          </div>
+
+          <div class="form-group">
+            <label>תיאור</label>
+            <textarea [(ngModel)]="newTrip().description" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>קישור לתמונה</label>
+            <input type="text" [(ngModel)]="newTrip().image">
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button class="btn-cancel" (click)="closeEditDialog()">ביטול</button>
+          <button class="btn-save" (click)="updateTrip()">עדכן טיול</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

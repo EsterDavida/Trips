@@ -1,0 +1,328 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "password": "alice123",
+      "isAdmin": false
+    },
+    {
+      "id": "2",
+      "name": "Bob Smith",
+      "email": "bob@example.com",
+      "password": "bobpass",
+      "isAdmin": true
+    },
+    {
+      "id": "3",
+      "name": "Clara Brown",
+      "email": "clara@example.com",
+      "password": "clara321",
+      "isAdmin": false
+    },
+    {
+      "id": "4",
+      "name": "David Wilson",
+      "email": "david@example.com",
+      "password": "davidpass",
+      "isAdmin": false
+    },
+    {
+      "id": "6be5",
+      "name": "עדינה",
+      "email": "עדינה@example.com",
+      "password": "12345678",
+      "isAdmin": false
+    },
+    {
+      "id": "cd94",
+      "name": "אסתר",
+      "email": "אסתר@example.com",
+      "password": "123456",
+      "isAdmin": false
+    },
+    {
+      "id": "827e",
+      "name": "תמר",
+      "email": "תמר@example.com",
+      "password": "111111",
+      "isAdmin": false
+    },
+    {
+      "id": "c291",
+      "name": "Bob Smith",
+      "email": "Bob Smith@example.com",
+      "password": "bobpass",
+      "isAdmin": false
+    },
+    {
+      "id": "1c33",
+      "name": "Bob Smith",
+      "email": "Bob Smith@example.com",
+      "password": "bobpass",
+      "isAdmin": false
+    }
+  ],
+  "trips": [
+    {
+      "id": "1",
+      "name": "Paris City Tour",
+      "destination": "Paris, France",
+      "startDate": "2026-03-15",
+      "endDate": "2026-03-20",
+      "price": 1500,
+      "description": "Explore the Eiffel Tower, Louvre Museum, and Seine river cruise.",
+      "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80"
+    },
+    {
+      "id": "2",
+      "name": "London Highlights",
+      "destination": "London, UK",
+      "startDate": "2026-04-01",
+      "endDate": "2026-04-06",
+      "price": 1400,
+      "description": "Visit Big Ben, London Eye, and British Museum.",
+      "image": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80"
+    },
+    {
+      "id": "3",
+      "name": "Rome & Vatican",
+      "destination": "Rome, Italy",
+      "startDate": "2026-04-15",
+      "endDate": "2026-04-20",
+      "price": 1600,
+      "description": "Tour the Colosseum, Vatican City, and Sistine Chapel.",
+      "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80"
+    },
+    {
+      "id": "4",
+      "name": "Barcelona & Beaches",
+      "destination": "Barcelona, Spain",
+      "startDate": "2026-05-05",
+      "endDate": "2026-05-10",
+      "price": 1550,
+      "description": "Enjoy Gaudi architecture, La Rambla, and Mediterranean beaches.",
+      "image": "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80"
+    },
+    {
+      "id": "5",
+      "name": "Amsterdam Canals",
+      "destination": "Amsterdam, Netherlands",
+      "startDate": "2026-05-20",
+      "endDate": "2026-05-25",
+      "price": 1300,
+      "description": "Canal cruises, Van Gogh Museum, and local markets.",
+      "image": "https://images.unsplash.com/photo-1534351590666-13e3e96b5017?w=800&q=80"
+    },
+    {
+      "id": "6",
+      "name": "Prague Old Town",
+      "destination": "Prague, Czech Republic",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-06",
+      "price": 1350,
+      "description": "Charles Bridge, Old Town Square, and Prague Castle.",
+      "image": "https://images.unsplash.com/photo-1541849546-216549ae216d?w=800&q=80"
+    },
+    {
+      "id": "7",
+      "name": "Vienna Culture Tour",
+      "destination": "Vienna, Austria",
+      "startDate": "2026-06-10",
+      "endDate": "2026-06-15",
+      "price": 1450,
+      "description": "Visit Schönbrunn Palace, State Opera, and MuseumsQuartier.",
+      "image": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=800&q=80"
+    },
+    {
+      "id": "9",
+      "name": "Lisbon & Alfama",
+      "destination": "Lisbon, Portugal",
+      "startDate": "2026-07-15",
+      "endDate": "2026-07-20",
+      "price": 1400,
+      "description": "Historic trams, Alfama district, and local cuisine tours.",
+      "image": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80"
+    },
+    {
+      "id": "10",
+      "name": "Istanbul Wonders",
+      "destination": "Istanbul, Turkey",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-06",
+      "price": 1500,
+      "description": "Hagia Sophia, Blue Mosque, and Bosphorus cruise.",
+      "image": "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80"
+    },
+    {
+      "id": "c4ee",
+      "name": "wailing wall",
+      "destination": "jeruselem",
+      "startDate": "2026-03-11",
+      "endDate": "2026-03-21",
+      "price": 100000,
+      "description": "המקום הכי קדוש ליהודים אמאלה איזה מקום מושלםםםםם עבכ",
+      "image": "https://hahacanvas.co.il/wp-content/uploads/2019/01/623976.jpg"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "tripId": 1,
+      "userId": 1,
+      "people": 2
+    },
+    {
+      "id": "2",
+      "tripId": 2,
+      "userId": 3,
+      "people": 1
+    },
+    {
+      "id": "3",
+      "tripId": 3,
+      "userId": 1,
+      "people": 3
+    },
+    {
+      "id": "4",
+      "tripId": 5,
+      "userId": 4,
+      "people": 2
+    },
+    {
+      "id": "5",
+      "tripId": 8,
+      "userId": 3,
+      "people": 1
+    },
+    {
+      "id": "6",
+      "tripId": 10,
+      "userId": 1,
+      "people": 2
+    },
+    {
+      "id": "7",
+      "tripId": 1,
+      "userId": 1,
+      "people": 3
+    },
+    {
+      "id": "29e0",
+      "tripId": "6",
+      "userId": "6be5",
+      "people": 1
+    },
+    {
+      "id": "352c",
+      "tripId": "2",
+      "userId": "6be5",
+      "people": 2
+    },
+    {
+      "id": "efcc",
+      "tripId": "1",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "0290",
+      "tripId": "1",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "c039",
+      "tripId": "1",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "72f1",
+      "tripId": "2",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "c799",
+      "tripId": "7",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "e734",
+      "tripId": "7",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "42bc",
+      "tripId": "7",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "4336",
+      "tripId": "2",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "5129",
+      "tripId": "2",
+      "userId": "cd94",
+      "people": 1
+    },
+    {
+      "id": "ed17",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    },
+    {
+      "id": "eefd",
+      "tripId": "1",
+      "userId": "827e",
+      "people": 20
+    },
+    {
+      "id": "3279",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    },
+    {
+      "id": "cabb",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    },
+    {
+      "id": "eebf",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    },
+    {
+      "id": "7ede",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    },
+    {
+      "id": "f2fe",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    },
+    {
+      "id": "f29e",
+      "tripId": "2",
+      "userId": "827e",
+      "people": 1
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
